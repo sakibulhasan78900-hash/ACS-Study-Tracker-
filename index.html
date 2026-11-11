@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b0754">
+<title>My ACS Study Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#16051f;--panel:#260b36;--line:#56316a;--muted:#c8b7d2;--accent:#e4b51c;--green:#27c783}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#170321,#26083a 55%,#10051a);color:#fff;font-family:system-ui,"Noto Sans Bengali",sans-serif;padding:18px 14px 40px}
+main{max-width:720px;margin:auto}.hero{padding:18px;border:1px solid #633879;border-radius:20px;background:linear-gradient(135deg,#4b0b64,#21052f);box-shadow:0 10px 30px #0005}
+h1{font-size:25px;margin:0 0 4px}.sub{color:#e4cbed;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:12px}.num{font-size:25px;font-weight:800}.small{font-size:12px;color:var(--muted)}
+.progress{height:10px;background:#ffffff25;border-radius:99px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:var(--green);transition:width .2s}
+.controls{margin:16px 0;display:flex;gap:8px;flex-wrap:wrap}button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);background:#2a1239;color:white;padding:10px}
+button{cursor:pointer}button.active{background:#e4b51c;color:#24102e;border-color:#e4b51c;font-weight:700}
+input{width:100%;margin-bottom:10px}.item{background:#241033;border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:12px;border-radius:20px;padding:4px 9px;background:#51316a}.date{font-size:12px;color:var(--muted)}
+.topic{font-weight:650;margin:9px 0}.time{font-size:12px;color:var(--muted)}
+label{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}input[type=checkbox]{width:20px;height:20px;accent-color:#27c783;margin:0}
+.done{opacity:.65}.done .topic{text-decoration:line-through}.footer{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px}
+</style>
+</head>
+<body><main>
+<section class="hero">
+<h1>📚 My ACS Study Tracker</h1><div class="sub">HSC-27 Final Revision Batch · EBI · Week 01–07</div>
+<div class="stats">
+<div class="stat"><div class="num" id="complete">0</div><div class="small">Completed</div></div>
+<div class="stat"><div class="num" id="remaining">0</div><div class="small">Remaining</div></div>
+<div class="stat"><div class="num" id="percent">0%</div><div class="small">Progress</div></div>
+</div>
+<div class="small"><span id="count">0</span> / <span id="total">0</span> classes completed</div><div class="progress"><div class="bar" id="bar"></div></div>
+</section>
+<div class="controls" id="filters">
+<button class="active" data-filter="সব">সব</button><button data-filter="বাংলা">বাংলা</button><button data-filter="English">English</button><button data-filter="ICT">ICT</button>
+</div>
+<input id="search" placeholder="Topic বা date খুঁজুন...">
+<div class="small" id="shown"></div>
+<div id="list"></div>
+<div class="footer">আপনার টিকগুলো এই ফোনের ব্রাউজারে স্বয়ংক্রিয়ভাবে সেভ হয় (local storage)। Browser data clear করলে টিক মুছে যেতে পারে। Science-এর ক্লাসগুলো পরের রুটিন পেলে এখানে যোগ করা যাবে।</div>
+</main>
+<script>
+const classes = [{"date": "১ Nov", "time": "2:30 PM", "subject": "English", "topic": "Basics of English Grammar & Sentence Structures"}, {"date": "১ Nov", "time": "8:30 PM", "subject": "বাংলা", "topic": "বাংলার নবজাগরণ ও মাইকেল মধুসূদন দত্ত"}, {"date": "২ Nov", "time": "2:30 PM", "subject": "English", "topic": "Right Forms of Verb (Part 1)"}, {"date": "২ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 1"}, {"date": "৩ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "অপরিচিতা + ফেব্রুয়ারি ১৯৬৯"}, {"date": "৩ Nov", "time": "8:30 PM", "subject": "English", "topic": "Right Forms of Verb (Part 2)"}, {"date": "৪ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "আমার পরিচয়, ফেব্রুয়ারি ১৯৬৯, স্বর্ণলতা"}, {"date": "৪ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 2"}, {"date": "৫ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "নেকলেস"}, {"date": "৫ Nov", "time": "8:30 PM", "subject": "English", "topic": "Preposition"}, {"date": "৭ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "বিলাসী"}, {"date": "৭ Nov", "time": "8:30 PM", "subject": "English", "topic": "Completing Sentence"}, {"date": "৮ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "বিভীষণের প্রতি মেঘনাদ"}, {"date": "৮ Nov", "time": "8:30 PM", "subject": "English", "topic": "Articles"}, {"date": "৯ Nov", "time": "2:30 PM", "subject": "English", "topic": "Special Words/Phrases"}, {"date": "৯ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 3"}, {"date": "১০ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "গল্প: কাবুল"}, {"date": "১০ Nov", "time": "8:30 PM", "subject": "English", "topic": "Transformation 1"}, {"date": "১১ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "মাসি-পিসি"}, {"date": "১১ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 4"}, {"date": "১২ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "ঋতু বর্ণন"}, {"date": "১২ Nov", "time": "8:30 PM", "subject": "English", "topic": "Transformation 2"}, {"date": "১৪ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "সমাস"}, {"date": "১৪ Nov", "time": "8:30 PM", "subject": "English", "topic": "Transformation 3 & Pronoun Reference"}, {"date": "১৫ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "বিদ্রোহী"}, {"date": "১৫ Nov", "time": "8:30 PM", "subject": "English", "topic": "Unit 1 - Education and Life"}, {"date": "১৬ Nov", "time": "2:30 PM", "subject": "English", "topic": "Paraphrasing & Unit 2 (Paraphrasing + Q&A)"}, {"date": "১৬ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "ওয়েব ডিজাইন পরিচিতি এবং HTML - 1"}, {"date": "১৭ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "তাহারেই পড়ে মনে + যৌবনের গান"}, {"date": "১৭ Nov", "time": "8:30 PM", "subject": "English", "topic": "Unit 4 (Flow Chart & Summary)"}, {"date": "১৮ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "মাসি-পিসি"}, {"date": "১৮ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "ওয়েব ডিজাইন পরিচিতি এবং HTML - 2"}, {"date": "১৯ Nov", "time": "2:30 PM", "subject": "বাংলা", "topic": "সিরাজউদ্দৌলা (নাটক)"}, {"date": "১৯ Nov", "time": "8:30 PM", "subject": "English", "topic": "Unit 3 - Myths and Literature"}, {"date": "২১ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "শব্দ ও প্রকৃতি প্রত্যয়"}, {"date": "২১ Nov", "time": "8:30 PM", "subject": "English", "topic": "Sentence Connectors & Report Writing"}, {"date": "২২ Nov", "time": "2:30 PM", "subject": "English", "topic": "Narration (Part 1)"}, {"date": "২২ Nov", "time": "8:30 PM", "subject": "বাংলা", "topic": "উচ্চারণ"}, {"date": "২৩ Nov", "time": "2:30 PM", "subject": "English", "topic": "Narration (Part 2)"}, {"date": "২৩ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "প্রোগ্রামিং ভাষা - 1"}, {"date": "২৪ Nov", "time": "2:30 PM", "subject": "English", "topic": "Unit 5 - Human Rights"}, {"date": "২৪ Nov", "time": "8:30 PM", "subject": "বাংলা", "topic": "বাক্য রূপান্তর"}, {"date": "২৫ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "প্রতিদান, প্রার্থনা, অগ্নিবীণা কবিতার কাব্যবোধ"}, {"date": "২৫ Nov", "time": "8:30 PM", "subject": "English", "topic": "Unit 6 & Rules of Gap Filling (With Clues)"}, {"date": "২৬ Nov", "time": "2:30 PM", "subject": "English", "topic": "Modifiers"}, {"date": "২৬ Nov", "time": "8:30 PM", "subject": "বাংলা", "topic": "ব্যাকরণিক শব্দশ্রেণি ও উপসর্গ"}, {"date": "২৮ Nov", "time": "11:00 AM", "subject": "বাংলা", "topic": "রেইনকোট"}, {"date": "২৮ Nov", "time": "8:30 PM", "subject": "English", "topic": "Unit 8"}, {"date": "২৯ Nov", "time": "2:30 PM", "subject": "English", "topic": "Unit 7 - Youthful Achievers"}, {"date": "২৯ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "প্রোগ্রামিং ভাষা - 2"}, {"date": "৩০ Nov", "time": "2:30 PM", "subject": "English", "topic": "Unit 9 - Adolescence"}, {"date": "৩০ Nov", "time": "8:30 PM", "subject": "ICT", "topic": "প্রোগ্রামিং ভাষা - 3"}, {"date": "১ Dec", "time": "2:30 PM", "subject": "English", "topic": "Synonym-Antonym, Application & Paragraph Writing"}, {"date": "১ Dec", "time": "8:30 PM", "subject": "ICT", "topic": "প্রোগ্রামিং ভাষা - 4"}, {"date": "২ Dec", "time": "11:00 AM", "subject": "বাংলা", "topic": "জীবন ও বৃক্ষ - পরিচয়বাচক ব্যাখ্যা"}, {"date": "২ Dec", "time": "8:30 PM", "subject": "English", "topic": "Unit 10 & Rearrange"}, {"date": "৩ Dec", "time": "2:30 PM", "subject": "English", "topic": "Unit 11 - Peace and Conflict"}, {"date": "৩ Dec", "time": "8:30 PM", "subject": "বাংলা", "topic": "অনুবাদ ও নির্ঘণ্ট"}, {"date": "৫ Dec", "time": "11:00 AM", "subject": "বাংলা", "topic": "অর্থনীতি"}, {"date": "৫ Dec", "time": "8:30 PM", "subject": "English", "topic": "Unit 12"}, {"date": "৬ Dec", "time": "2:30 PM", "subject": "English", "topic": "Poem appreciation, E-mail"}, {"date": "৭ Dec", "time": "2:30 PM", "subject": "English", "topic": "Completing Story & Graphs & Chart"}, {"date": "৭ Dec", "time": "8:30 PM", "subject": "ICT", "topic": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম - 1"}, {"date": "৮ Dec", "time": "2:30 PM", "subject": "English", "topic": "Composition & Punctuation Marks"}, {"date": "৮ Dec", "time": "8:30 PM", "subject": "English", "topic": "Unit 3 - Myths and Literature"}, {"date": "৯ Dec", "time": "11:00 AM", "subject": "বাংলা", "topic": "লালসালু"}, {"date": "৯ Dec", "time": "8:30 PM", "subject": "ICT", "topic": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম - 2"}, {"date": "১০ Dec", "time": "8:30 PM", "subject": "ICT", "topic": "তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত"}, {"date": "১২ Dec", "time": "11:00 AM", "subject": "বাংলা", "topic": "কপিলদাস মুর্মুর শেষ কাজ"}, {"date": "১৪ Dec", "time": "8:30 PM", "subject": "ICT", "topic": "কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং - 1"}, {"date": "১৫ Dec", "time": "8:30 PM", "subject": "ICT", "topic": "কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং - 2"}];
+const KEY='acs_hsc27_ebi_checked_v1';
+let checked={};try{checked=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let filter='সব';
+const list=document.getElementById('list');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(checked))}catch(e){}}
+function stats(){
+ const n=classes.filter((c,i)=>checked[i]).length, pct=Math.round(n/classes.length*100);
+ document.getElementById('complete').textContent=n;
+ document.getElementById('remaining').textContent=classes.length-n;
+ document.getElementById('percent').textContent=pct+'%';
+ document.getElementById('count').textContent=n;
+ document.getElementById('total').textContent=classes.length;
+ document.getElementById('bar').style.width=pct+'%';
+}
+function render(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const shown=classes.map((c,i)=>({...c,i})).filter(c=>(filter==='সব'||c.subject===filter)&&(!q||(c.topic+' '+c.date+' '+c.subject).toLowerCase().includes(q)));
+ document.getElementById('shown').textContent=shown.length+'টি ক্লাস দেখানো হচ্ছে';
+ list.innerHTML='';
+ shown.forEach(c=>{
+  const el=document.createElement('section');el.className='item'+(checked[c.i]?' done':'');
+  const top=document.createElement('div');top.className='top';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=c.subject;
+  const label=document.createElement('label');
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!checked[c.i];
+  cb.addEventListener('change',()=>{checked[c.i]=cb.checked;save();render();stats()});
+  label.append(cb,document.createTextNode('Complete'));top.append(tag,label);
+  const topic=document.createElement('div');topic.className='topic';topic.textContent=c.topic;
+  const meta=document.createElement('div');meta.className='time';meta.textContent=c.date+' 2026 · '+c.time;
+  el.append(top,topic,meta);list.append(el);
+ });
+ stats();
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+ filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render();
+}));
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('total').textContent=classes.length;render();
+</script></body></html>
