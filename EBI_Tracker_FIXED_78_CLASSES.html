@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#52005e">
+<title>HSC-27 EBI Study Tracker</title>
+<style>
+:root{--bg:#18001f;--panel:#390044;--purple:#700078;--pink:#bd00b9;--yellow:#ffd400;--white:#fff;--muted:#e7cde9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#65006c 0,#24002c 48%,#100016 100%);color:#fff;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+header{padding:22px 16px 16px;text-align:center;background:linear-gradient(130deg,#4b0054,#8b008e,#42004b);border-bottom:3px solid var(--yellow);box-shadow:0 8px 24px #0008}
+.brand{font-size:12px;letter-spacing:2px;color:#f5d7f5}.eyebrow{display:inline-block;margin:10px 0 4px;padding:4px 18px;border-radius:22px;background:#9d00a5;font-weight:800}
+h1{font-size:clamp(25px,6vw,38px);line-height:1.08;margin:3px 0;font-weight:950;letter-spacing:1px}.ebi{font-size:clamp(54px,14vw,82px);font-weight:1000;line-height:.95;color:#ffdc00;text-shadow:2px 4px 0 #c34a00,0 0 18px #ffdc0066}
+.sub{color:#ffe5ff;font-weight:700}.wrap{max-width:1050px;margin:auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 14px}.stat{background:#3c0049cc;border:1px solid #b92bc0;border-radius:13px;padding:11px;text-align:center}.stat b{display:block;color:var(--yellow);font-size:22px}.stat span{font-size:12px;color:#f3d9f3}
+.progress{height:10px;background:#26002c;border-radius:20px;overflow:hidden;margin:0 0 16px;border:1px solid #8e2a98}.bar{height:100%;width:0;background:linear-gradient(90deg,#ffb900,#fff000,#ff76df);transition:width .25s}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar button,.toolbar select,.toolbar input{background:#4a0055;color:#fff;border:1px solid #d33ad4;border-radius:10px;padding:10px 12px;font:inherit}.toolbar button{font-weight:750;cursor:pointer}.toolbar button.active{background:var(--yellow);color:#310039;border-color:var(--yellow)}.toolbar select{flex:1;min-width:130px}.toolbar input{flex:1;min-width:140px}
+.week{margin:15px 0 20px;border:1px solid #b92bc0;border-radius:16px;overflow:hidden;background:#300039d9;box-shadow:0 8px 20px #0005}
+.weekhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:linear-gradient(90deg,#790080,#4b0059);border-bottom:2px solid var(--yellow)}
+.weekhead strong{font-size:18px}.weekhead small{color:#ffe7ff}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:2px;min-width:710px}th{background:linear-gradient(#ffe900,#ffb900);color:#382000;padding:10px 7px;font-size:13px}td{background:#790078;padding:8px 7px;text-align:center;font-size:13px;vertical-align:middle}tr:nth-child(even) td{background:#570060}td.date,td.time{background:#eee!important;color:#333;white-space:nowrap}td.topic{text-align:left;min-width:205px}td.teacher{min-width:115px}td input[type=text]{width:100%;min-width:120px;background:#fff;color:#252025;border:1px solid #e7a5e8;border-radius:6px;padding:6px;font:inherit}td select{max-width:100%;background:#fff;color:#222;border:1px solid #e7a5e8;border-radius:6px;padding:5px;font:inherit}td.done{width:48px}input[type=checkbox]{width:22px;height:22px;accent-color:#ffe000;cursor:pointer}tr.completed td:not(.date):not(.time){opacity:.62}tr.completed td.topic{text-decoration:line-through}
+.subject-tag{font-weight:800;color:#fff}.empty{color:#f3c9f5;font-style:italic}.footer{text-align:center;color:#dcb8e0;font-size:12px;padding:18px}
+@media(max-width:600px){.wrap{padding:10px}.stats{gap:6px}.stat{padding:9px 4px}.stat b{font-size:19px}.stat span{font-size:10px}.weekhead{padding:10px}.toolbar button,.toolbar select,.toolbar input{padding:9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ACS • HSC 2027</div><div class="eyebrow">HSC-27 FINAL REVISION BATCH</div><h1>CLASS ROUTINE</h1><div class="ebi">EBI</div><div class="sub">WEEK 01 — WEEK 07 • STUDY TRACKER</div></header>
+<main class="wrap">
+<section class="stats">
+ <div class="stat"><b id="total">0</b><span>মোট ক্লাস</span></div>
+ <div class="stat"><b id="finished">0</b><span>সম্পন্ন ক্লাস</span></div>
+ <div class="stat"><b id="percent">0%</b><span>Progress</span></div>
+</section>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="toolbar">
+ <button class="active" data-filter="All">সব ক্লাস</button><button data-filter="Bangla">বাংলা</button><button data-filter="English">English</button><button data-filter="ICT">ICT</button>
+ <select id="weekFilter"><option value="All">সব সপ্তাহ</option><option>Week 01</option><option>Week 02</option><option>Week 03</option><option>Week 04</option><option>Week 05</option><option>Week 06</option><option>Week 07</option></select>
+ <input id="search" placeholder="টপিক খুঁজুন...">
+ <button id="editBtn">✏️ Edit Mode: OFF</button><button id="resetBtn">↺ Reset</button>
+</div>
+<div id="routine"></div>
+<div class="footer">তোমার অগ্রগতি এই ডিভাইসের Browser-এ Save হবে • EBI Study Tracker</div>
+</main>
+<script>
+const raw = [
+["Week 01",[
+["1 November 2026","2:30 PM","English","Basics of English Grammar & Sentence Structures","Mir Jalal Sumon"],
+["1 November 2026","8:30 PM","Bangla","বাংলালার লোকশিল্প, লোকসংস্কৃতি ও সাহিত্য","Abdullah Al Mehedi"],
+["2 November 2026","2:30 PM","English","Right forms of verb (Part - 1)","Aziz Ibnay Fahad"],
+["2 November 2026","8:30 PM","ICT","সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 1","Kazi Rakibul Hasan"],
+["3 November 2026","2:30 PM","Bangla","অপরিচিতা + ফেব্রুয়ারি ১৯৬৯","Abdullah Al Mehedi"],
+["3 November 2026","8:30 PM","English","Right forms of verb (Part - 2)","Aziz Ibnay Fahad"],
+["4 November 2026","11:00 AM","Bangla","আত্মীয়তার বন্ধন, বংশপরিচয় ও মুক্তিযুদ্ধের প্রেক্ষাপট","Omar Faruq"],
+["4 November 2026","8:30 PM","ICT","সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 2","Kazi Rakibul Hasan"],
+["5 November 2026","2:30 PM","Bangla","নেকলেস","Abdullah Al Mehedi"],
+["5 November 2026","8:30 PM","English","Preposition","Mir Jalal Sumon"]]],
+["Week 02",[
+["07 November 2026","11:00 AM","Bangla","বিলাসী","Omar Faruq"],
+["07 November 2026","8:30 PM","English","Completing Sentence","Mir Jalal Sumon"],
+["08 November 2026","2:30 PM","Bangla","দ্বিতীয়বারের প্রতি মনোভাব","Abdullah Al Mehedi"],
+["08 November 2026","8:30 PM","English","Articles","Aziz Ibnay Fahad"],
+["09 November 2026","2:30 PM","English","Special Words/Phrases","Aziz Ibnay Fahad"],
+["09 November 2026","8:30 PM","ICT","সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 3","Kazi Rakibul Hasan"],
+["10 November 2026","2:30 PM","Bangla","গল্পের কাকতাল","Abdullah Al Mehedi"],
+["10 November 2026","8:30 PM","English","Transformation 1","Mir Jalal Sumon"],
+["11 November 2026","11:00 AM","Bangla","মাসি পিসি","Omar Faruq"],
+["11 November 2026","8:30 PM","ICT","সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস - 4","Kazi Rakibul Hasan"],
+["12 November 2026","2:30 PM","Bangla","ধ্বনি ও বর্ণ","Abdullah Al Mehedi"],
+["12 November 2026","8:30 PM","English","Transformation 2","Mir Jalal Sumon"]]],
+["Week 03",[
+["14 November 2026","11:00 AM","Bangla","সমাস","Omar Faruq"],
+["14 November 2026","8:30 PM","English","Transformation 3 & Pronoun Reference","Mir Jalal Sumon"],
+["15 November 2026","2:30 PM","Bangla","বিদ্রোহী","Abdullah Al Mehedi"],
+["15 November 2026","8:30 PM","English","Unit 1-Education and Life","Aziz Ibnay Fahad"],
+["16 November 2026","2:30 PM","English","Paraphrasing & Unit 2 (Paraphrasing + Q&A)","Mir Jalal Sumon"],
+["16 November 2026","8:30 PM","ICT","ওয়েব ডিজাইন পরিচিতি এবং HTML - 1","Abhi Datta Tushar"],
+["17 November 2026","2:30 PM","Bangla","তাহারেই পড়ে মনে + যৌবনের গান","Abdullah Al Mehedi"],
+["17 November 2026","8:30 PM","English","Unit 4 (Flow Chart & Summary)","Mir Jalal Sumon"],
+["18 November 2026","11:00 AM","Bangla","মাসি পিসি","Omar Faruq"],
+["18 November 2026","8:30 PM","ICT","ওয়েব ডিজাইন পরিচিতি এবং HTML - 2","Abhi Datta Tushar"],
+["19 November 2026","2:30 PM","Bangla","সিরাজউদ্দৌলা (নাটক)","Abdullah Al Mehedi"],
+["19 November 2026","8:30 PM","English","Unit 3-Myths and Literature","Aziz Ibnay Fahad"]]],
+["Week 04",[
+["21 November 2026","11:00 AM","Bangla","শব্দ ও প্রকৃতি প্রত্যয়","Omar Faruq"],
+["21 November 2026","8:30 PM","English","Sentence Connectors & Report Writing","Mir Jalal Sumon"],
+["22 November 2026","2:30 PM","English","Narration (Part 1)","Aziz Ibnay Fahad"],
+["22 November 2026","8:30 PM","Bangla","উচ্চারণ","Abdullah Al Mehedi"],
+["23 November 2026","2:30 PM","English","Narration (Part 2)","Aziz Ibnay Fahad"],
+["23 November 2026","8:30 PM","ICT","প্রোগ্রামিং ভাষা - 1","Suhaib Sinan Aohin"],
+["24 November 2026","2:30 PM","English","Unit 5-Human Rights","Aziz Ibnay Fahad"],
+["24 November 2026","8:30 PM","Bangla","বাক্য রূপান্তর","Abdullah Al Mehedi"],
+["25 November 2026","11:00 AM","Bangla","প্রতিদান, পদ্মা, অ্যাকাডেমিক কবিতা ও কবি","Omar Faruq"],
+["25 November 2026","8:30 PM","English","Unit 6 & Rules of Gap Filling (With Clues)","Mir Jalal Sumon"],
+["26 November 2026","2:30 PM","English","Modifiers","Aziz Ibnay Fahad"],
+["26 November 2026","8:30 PM","Bangla","ব্যাকরণিক শব্দশ্রেণি ও উপসর্গ","Abdullah Al Mehedi"]]],
+["Week 05",[
+["28 November 2026","11:00 AM","Bangla","রেইনকোট","Omar Faruq"],
+["28 November 2026","8:30 PM","English","Unit 8","Mir Jalal Sumon"],
+["29 November 2026","2:30 PM","English","Unit 7 Youthful Achievers","Aziz Ibnay Fahad"],
+["29 November 2026","8:30 PM","ICT","প্রোগ্রামিং ভাষা - 2","Suhaib Sinan Aohin"],
+["30 November 2026","2:30 PM","English","Unit 9-Adolescence","Aziz Ibnay Fahad"],
+["30 November 2026","8:30 PM","ICT","প্রোগ্রামিং ভাষা - 3","Suhaib Sinan Aohin"],
+["01 December 2026","2:30 PM","English","Synonym-Antonym, Application & Paragraph Writing","Aziz Ibnay Fahad"],
+["01 December 2026","8:30 PM","ICT","প্রোগ্রামিং ভাষা - 4","Suhaib Sinan Aohin"],
+["02 December 2026","11:00 AM","Bangla","জীবন ও বৃক্ষ - পরিচয়ের ব্যাখ্যা","Omar Faruq"],
+["02 December 2026","8:30 PM","English","Unit 10 & Rearrange","Mir Jalal Sumon"],
+["03 December 2026","2:30 PM","English","Unit 11-Peace and Conflict","Aziz Ibnay Fahad"],
+["03 December 2026","8:30 PM","Bangla","অনুবাদ ও নির্ঘণ্ট","Abdullah Al Mehedi"]]],
+["Week 06",[
+["05 December 2026","11:00 AM","Bangla","অর্থনীতি","Omar Faruq"],
+["05 December 2026","8:30 PM","English","Unit 12","Mir Jalal Sumon"],
+["06 December 2026","2:30 PM","English","Poem appreciation, E-mail","Aziz Ibnay Fahad"],
+["06 December 2026","8:30 PM","","",""],
+["07 December 2026","2:30 PM","English","Completing Story & Graphs & Charts","Mir Jalal Sumon"],
+["07 December 2026","8:30 PM","ICT","ডাটাবেজ ম্যানেজমেন্ট সিস্টেম-1","Dipti Saha"],
+["08 December 2026","2:30 PM","English","Composition & Punctuation Marks","Mir Jalal Sumon"],
+["08 December 2026","8:30 PM","English","Unit 3-Myths and Literature",""],
+["09 December 2026","11:00 AM","Bangla","লালসালু","Omar Faruq"],
+["09 December 2026","8:30 PM","ICT","ডাটাবেজ ম্যানেজমেন্ট সিস্টেম-2","Dipti Saha"],
+["10 December 2026","2:30 PM","English","",""],
+["10 December 2026","8:30 PM","ICT","তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত","Kazi Rakibul Hasan"]]],
+["Week 07",[
+["12 December 2026","11:00 AM","Bangla","কপিলদাস মুর্মুর শেষ কাজ","Omar Faruq"],
+["12 December 2026","8:30 PM","English","",""],
+["13 December 2026","2:30 PM","English","",""],
+["13 December 2026","8:30 PM","","",""],
+["14 December 2026","2:30 PM","English","",""],
+["14 December 2026","8:30 PM","ICT","কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং - 1","Suhaib Sinan Aohin"],
+["15 December 2026","2:30 PM","English","",""],
+["15 December 2026","8:30 PM","ICT","কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং - 2","Suhaib Sinan Aohin"]]]
+];
+let rows=[], filter="All", edit=false;
+raw.forEach(([week,items])=>items.forEach((r,i)=>rows.push({id:week.replace(/\s/g,'')+"-"+i,week,date:r[0],time:r[1],subject:r[2],topic:r[3],teacher:r[4]})));
+let memoryStore="{}";
+const storage={get(){try{return localStorage.getItem("ebiTrackerData")||memoryStore}catch(e){return memoryStore}},set(v){memoryStore=v;try{localStorage.setItem("ebiTrackerData",v)}catch(e){}},clear(){memoryStore="{}";try{localStorage.removeItem("ebiTrackerData")}catch(e){}}};
+let saved={};try{saved=JSON.parse(storage.get())||{}}catch(e){saved={}}
+rows.forEach(r=>{if(saved[r.id])Object.assign(r,saved[r.id])});
+function persist(){let o={};rows.forEach(r=>o[r.id]={done:!!r.done,topic:r.topic,teacher:r.teacher,subject:r.subject});storage.set(JSON.stringify(o));updateStats()}
+function updateStats(){let n=rows.length,d=rows.filter(r=>r.done).length,p=Math.round(d/n*100);document.getElementById("total").textContent=n;document.getElementById("finished").textContent=d;document.getElementById("percent").textContent=p+"%";document.getElementById("bar").style.width=p+"%"}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const wf=document.getElementById("weekFilter").value, q=document.getElementById("search").value.toLowerCase();
+ const root=document.getElementById("routine");root.innerHTML="";
+ raw.forEach(([week])=>{
+  if(wf!=="All"&&wf!==week)return;
+  const group=rows.filter(r=>r.week===week&& (filter==="All"||r.subject===filter) && (!q||[r.date,r.time,r.subject,r.topic,r.teacher].join(" ").toLowerCase().includes(q)));
+  if(!group.length)return;
+  const section=document.createElement("section");section.className="week";
+  section.innerHTML=`<div class="weekhead"><strong>${week} • Class Routine</strong><small>${group.filter(r=>r.done).length}/${group.length} completed</small></div><div class="tablewrap"><table><thead><tr><th>DATE</th><th>TIME</th><th>SUBJECT</th><th>TOPIC</th><th>TEACHER</th><th>DONE</th></tr></thead><tbody></tbody></table></div>`;
+  const tbody=section.querySelector("tbody");
+  group.forEach(r=>{
+   const tr=document.createElement("tr");if(r.done)tr.classList.add("completed");
+   const subjectCell=edit?`<select data-field="subject"><option value="">Select</option>${["Bangla","English","ICT"].map(s=>`<option ${r.subject===s?"selected":""}>${s}</option>`).join("")}</select>`:`<span class="subject-tag">${safe(r.subject||"—")}</span>`;
+   const topicCell=edit?`<input type="text" data-field="topic" value="${safe(r.topic)}" placeholder="টপিক লিখুন">`:`<span class="${r.topic?"":"empty"}">${safe(r.topic||"টপিক যোগ করা হয়নি")}</span>`;
+   const teacherCell=edit?`<input type="text" data-field="teacher" value="${safe(r.teacher)}" placeholder="শিক্ষকের নাম">`:safe(r.teacher||"—");
+   tr.innerHTML=`<td class="date">${safe(r.date)}</td><td class="time">${safe(r.time)}</td><td>${subjectCell}</td><td class="topic">${topicCell}</td><td class="teacher">${teacherCell}</td><td class="done"><input type="checkbox" ${r.done?"checked":""} aria-label="ক্লাস সম্পন্ন"></td>`;
+   tr.querySelector('input[type=checkbox]').addEventListener("change",e=>{r.done=e.target.checked;persist();render()});
+   tr.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("change",e=>{r[e.target.dataset.field]=e.target.value;persist();render()}));
+   tbody.appendChild(tr);
+  });
+  root.appendChild(section);
+ });
+ updateStats();
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.getElementById("weekFilter").addEventListener("change",render);document.getElementById("search").addEventListener("input",render);
+document.getElementById("editBtn").addEventListener("click",()=>{edit=!edit;document.getElementById("editBtn").textContent="✏️ Edit Mode: "+(edit?"ON":"OFF");document.getElementById("editBtn").classList.toggle("active",edit);render()});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("সব Done টিক ও পরিবর্তন Reset করতে চাও?")){storage.clear();rows.forEach(r=>{r.done=false;let orig=raw.find(x=>x[0]===r.week)[1][Number(r.id.split("-").pop())];r.subject=orig[2];r.topic=orig[3];r.teacher=orig[4]});render()}});
+render();
+</script>
+</body></html>
