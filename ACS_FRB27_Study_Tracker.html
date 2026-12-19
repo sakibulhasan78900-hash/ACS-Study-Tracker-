@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>ACS FRB27 • Study Tracker</title>
+<style>
+:root{--bg:#07152f;--panel:#10264c;--panel2:#142f5e;--text:#edf5ff;--muted:#a9bddc;--line:#294777;--gold:#ffd34e;--cyan:#4edcf0;--orange:#ff9d45;--green:#70e49a}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 0%,#173b70 0,#0b2043 35%,#061329 78%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali","Noto Sans",sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:20px 16px 46px}.hero{position:relative;overflow:hidden;border:1px solid #315b8c;border-radius:24px;padding:24px;background:linear-gradient(120deg,#123b78,#102b60 55%,#17224d);box-shadow:0 18px 50px #0005}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff18;border-radius:50%;right:-65px;top:-100px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#a8d9ff;font-weight:800}.hero h1{font-size:clamp(25px,5vw,42px);margin:7px 0 5px;line-height:1.2}.hero p{color:#c4d8f5;margin:0}.hero .tag{display:inline-block;margin-top:15px;padding:7px 12px;border-radius:30px;background:#ffffff15;border:1px solid #ffffff24;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.stat{background:#10284be8;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.progressbox{background:#10284b;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}.progresshead{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700}.bar{height:11px;background:#07152f;border-radius:20px;overflow:hidden;margin-top:12px}.fill{height:100%;width:0;background:linear-gradient(90deg,#3ed6df,#70e49a,#ffd34e);border-radius:20px;transition:width .3s}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.search{flex:1;min-width:190px;background:#0c2040;border:1px solid #35547e;color:var(--text);padding:12px 14px;border-radius:12px;font:inherit;outline:none}.filter{background:#17345f;color:var(--text);border:1px solid #35547e;border-radius:12px;padding:10px 13px;font:inherit;font-weight:700;cursor:pointer}.filter.active{background:#e8bd37;color:#152342;border-color:#ffe17b}
+.subject{margin:18px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0e2344e8}.subject-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--accent);color:#10213b}.subject-head h2{font-size:19px;margin:0}.subject-head small{font-weight:800}.subject-progress{font-size:12px;margin-top:4px;opacity:.8}
+.topic{padding:13px 14px;border-top:1px solid #ffffff12}.topic-top{display:flex;gap:10px;align-items:flex-start}.num{flex:0 0 28px;color:var(--accent);font-weight:900;font-size:13px;padding-top:2px}.topic-title{font-weight:700;line-height:1.45;flex:1}.teacher{font-size:11px;color:var(--muted);margin-top:3px}.checks{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0 38px}.check{display:flex;align-items:center;gap:5px;background:#172f55;border:1px solid #2a4772;border-radius:9px;padding:6px 9px;font-size:11px;color:#d7e6fb}.check input{accent-color:#6de1a0;width:15px;height:15px}.topic.done .topic-title{text-decoration:line-through;text-decoration-color:#75dba4;color:#b5c9df}.empty{padding:25px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#8099bb;font-size:12px;padding:22px 0 0}.reset{color:#ffc5c5;border-color:#74414b}.note{font-size:12px;color:#9eb5d5;line-height:1.6;margin-top:10px}
+@media(max-width:650px){.wrap{padding:12px 10px 32px}.hero{padding:20px 17px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:11px}.stat b{font-size:22px}.subject-head{padding:12px}.topic{padding:12px 10px}.checks{margin-left:0}.check{font-size:10px;padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">ACS • FRB 27 • PCMB</div>
+<h1>My Science Study Tracker</h1>
+<p>একটু একটু করে—৭৫টি টপিক, একটাই লক্ষ্য: নিয়মিত এগিয়ে যাওয়া।</p>
+<div class="tag">✦ Learn • Practice • Revise • Repeat</div>
+</header>
+<section class="stats">
+<div class="stat"><b id="total">75</b><span>মোট টপিক</span></div>
+<div class="stat"><b id="classes">0</b><span>ক্লাস সম্পন্ন</span></div>
+<div class="stat"><b id="practice">0</b><span>প্র্যাকটিস সম্পন্ন</span></div>
+<div class="stat"><b id="revision">0</b><span>রিভিশন সম্পন্ন</span></div>
+</section>
+<section class="progressbox">
+<div class="progresshead"><span>সামগ্রিক অগ্রগতি</span><span id="percent">0%</span></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="note" id="summary">এখনো কোনো কাজ মার্ক করা হয়নি। প্রথম টিকটাই শুরু!</div>
+</section>
+<div class="controls">
+<input class="search" id="search" placeholder="🔎 টপিক খুঁজুন..." aria-label="টপিক খুঁজুন">
+<button class="filter active" data-filter="all">সব বিষয়</button>
+<button class="filter" data-filter="Physics">Physics</button>
+<button class="filter" data-filter="Chemistry">Chemistry</button>
+<button class="filter" data-filter="Higher Math">Higher Math</button>
+<button class="filter" data-filter="Biology">Biology</button>
+<button class="filter reset" id="reset">সব টিক রিসেট</button>
+</div>
+<main id="subjects"></main>
+<div class="footer">ACS FRB27 • PCMB · Progress এই ব্রাউজারেই সেভ থাকবে</div>
+</div>
+<script>
+const data=[
+{name:"Physics",bn:"পদার্থবিজ্ঞান",color:"#ffd34e",topics:[
+["তাপগতিবিদ্যা","M Mashhur Hussain"],["তড়িৎ প্রবাহের চৌম্বক ক্রিয়া","M Mashhur Hussain"],["পর্যাবৃত্ত গতি","Numair Sattar Apar"],["তড়িৎ চৌম্বকীয় আবেশ ও পরিবর্তী প্রবাহ","M Mashhur Hussain"],["স্থির তড়িৎ","Apurbo Opu"],["ভৌত আলোকবিজ্ঞান","Numair Sattar Apar"],["পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান","Numair Sattar Apar"],["চল তড়িৎ","Apurbo Opu"],["সেমিকন্ডাক্টর","Apurbo Opu"],["তরঙ্গ","M Mashhur Hussain"],["আধুনিক পদার্থবিজ্ঞান","Apurbo Opu"],["জ্যামিতিক আলোকবিজ্ঞান","M Mashhur Hussain"],["ভেক্টর","Apurbo Opu"],["গতিবিদ্যা","M Mashhur Hussain"],["নিউটনীয় বলবিদ্যা","Apurbo Opu"],["মহাকর্ষ","Numair Sattar Apar"],["কাজ শক্তি ক্ষমতা","M Mashhur Hussain"],["আদর্শ গ্যাস","Numair Sattar Apar"],["পদার্থের গাঠনিক ধর্ম","M Mashhur Hussain"],["জ্যোতির্বিজ্ঞান","Numair Sattar Apar"],["ভৌত জগৎ ও পরিমাপ","Apurbo Opu"]]},
+{name:"Chemistry",bn:"রসায়ন",color:"#4edcf0",topics:[
+["তড়িৎ রসায়ন","Mottasin Pahlovi"],["ল্যাবরেটরির নিরাপদ ব্যবহার","Hemeel"],["পরিবেশ রসায়ন","Hemeel"],["পরিমাণগত রসায়ন","Sanjoy Chakraborty"],["কর্মমুখী রসায়ন","Nazmus Sakib"],["রাসায়নিক পরিবর্তন","Hemeel"],["জৈব রসায়ন","Mottasin Pahlovi"],["গুণগত রসায়ন","Sanjoy Chakraborty"],["মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন","Nazmus Sakib"],["অজৈব রসায়ন","Sanjoy Chakraborty"]]},
+{name:"Higher Math",bn:"উচ্চতর গণিত",color:"#ff9d45",topics:[
+["জটিল সংখ্যা","Abhi Dutta Tushar"],["বিন্যাস ও সমাবেশ","Suhaib Sinan Aohin"],["ফাংশন ও ফাংশনের লেখচিত্র","Suhaib Sinan Aohin"],["বহুপদী ও বহুপদী সমীকরণ","Kazi Rakibul Hasan"],["বাস্তব সংখ্যা ও অসমতা","Dipjit Saha"],["বিস্তার পরিমাপ ও সম্ভাবনা","Kazi Rakibul Hasan"],["ত্রিকোণমিতি","Kazi Rakibul Hasan"],["ত্রিকোণমিতিক অনুপাত","Dipjit Saha"],["সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত","Kazi Rakibul Hasan"],["বিপরীত ত্রিকোণমিতি ও ত্রিকোণমিতিক সমীকরণ","Suhaib Sinan Aohin"],["সরলরেখা","Dipjit Saha"],["বৃত্ত","Kazi Rakibul Hasan"],["কনিক","Suhaib Sinan Aohin"],["স্থিতিবিদ্যা","Dipjit Saha"],["সমতলে বস্তুকণার গতি","Suhaib Sinan Aohin"],["অন্তরীকরণ","Abhi Dutta Tushar"],["যোগজীকরণ","Kazi Rakibul Hasan"],["ভেক্টর","Suhaib Sinan Aohin"],["ম্যাট্রিক্স ও নির্ণায়ক","Abhi Dutta Tushar"],["যোগাশ্রয়ী প্রোগ্রাম","Dipjit Saha"]]},
+{name:"Biology",bn:"জীববিজ্ঞান",color:"#70e49a",topics:[
+["উদ্ভিদ প্রজনন","Dr. Fahad Ibna Mahafuz"],["সমন্বয়","Dr. Tofail Ahmed"],["জীবন্তু ও বিবর্তন","Sheikh Hasnat Zaman Shuvro"],["মানব জীবনের ধারাবাহিকতা","Dr. Tofail Ahmed"],["রক্ত ও সঞ্চালন","Dr. Tofail Ahmed"],["শ্বসন ও শ্বাসক্রিয়া","Sheikh Hasnat Zaman Shuvro"],["চলন ও অঙ্গচালনা","Dr. Fahad Ibna Mahafuz"],["প্রাণীর আচরণ","Dr. Fahad Ibna Mahafuz"],["পরিপাক ও শোষণ","Sheikh Hasnat Zaman Shuvro"],["জীবের পরিবেশ বিস্তার ও সংরক্ষণ","Dr. Fahad Ibna Mahafuz"],["উদ্ভিদ শারীরতত্ত্ব","Dr. Fahad Ibna Mahafuz"],["অণুজীব","Sheikh Hasnat Zaman Shuvro"],["বর্জ্য ও নিষ্কাশন","Dr. Fahad Ibna Mahafuz"],["শৈবাল ও ছত্রাক","Sheikh Hasnat Zaman Shuvro"],["প্রতিবন্ধকতা","Dr. Fahad Ibna Mahafuz"],["ব্রায়োফাইটা ও টেরিডোফাইটা","Sheikh Hasnat Zaman Shuvro"],["নগ্নবীজী ও আবৃতবীজী উদ্ভিদ","Sheikh Hasnat Zaman Shuvro"],["কোষ ও এর গঠন","Sheikh Hasnat Zaman Shuvro"],["প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস","Dr. Fahad Ibna Mahafuz"],["জীবপ্রযুক্তি","Dr. Tofail Ahmed"],["প্রাণীর পরিচিতি","Dr. Tofail Ahmed"],["কোষ রসায়ন","Dr. Tofail Ahmed"],["টিস্যু ও টিস্যুতন্ত্র","Dr. Tofail Ahmed"],["কোষ বিভাজন","Dr. Tofail Ahmed"]]}
+];
+const storeKey="acs-frb27-tracker-v1";let state={};try{state=JSON.parse(localStorage.getItem(storeKey)||"{}")}catch(e){}
+const id=(s,i,k)=>s+"-"+i+"-"+k;
+function save(){localStorage.setItem(storeKey,JSON.stringify(state));render()}
+function render(){
+ const all=data.flatMap(s=>s.topics.map((t,i)=>({s:s.name,i})));
+ let counts={class:0,practice:0,revision:0,done:0};
+ all.forEach(x=>["class","practice","revision"].forEach(k=>{if(state[id(x.s,x.i,k)])counts[k]++}));
+ const total=all.length*3,done=counts.class+counts.practice+counts.revision;
+ document.getElementById("total").textContent=all.length;
+ document.getElementById("classes").textContent=counts.class;
+ document.getElementById("practice").textContent=counts.practice;
+ document.getElementById("revision").textContent=counts.revision;
+ document.getElementById("percent").textContent=Math.round(done/total*100)+"%";
+ document.getElementById("fill").style.width=(done/total*100)+"%";
+ document.getElementById("summary").textContent=`মোট ${done} / ${total}টি কাজ সম্পন্ন · ${all.length*3-done}টি কাজ বাকি`;
+ const filter=document.querySelector(".filter.active")?.dataset.filter||"all",q=document.getElementById("search").value.trim().toLowerCase();
+ const root=document.getElementById("subjects");root.innerHTML="";
+ data.filter(s=>filter==="all"||s.name===filter).forEach(s=>{
+  const matches=s.topics.map((t,i)=>({t,i})).filter(x=>(x.t[0]+" "+x.t[1]).toLowerCase().includes(q));
+  if(!matches.length)return;
+  const section=document.createElement("section");section.className="subject";section.style.setProperty("--accent",s.color);
+  const completed=matches.reduce((n,x)=>n+["class","practice","revision"].filter(k=>state[id(s.name,x.i,k)]).length,0);
+  section.innerHTML=`<div class="subject-head"><div><h2>${s.name} <span style="font-size:13px;font-weight:600">· ${s.bn}</span></h2><div class="subject-progress">${matches.length}টি টপিক · ${completed}/${matches.length*3} কাজ</div></div><small>${Math.round(completed/(matches.length*3)*100)}%</small></div>`;
+  matches.forEach(({t,i})=>{
+   const row=document.createElement("div");row.className="topic";if(["class","practice","revision"].every(k=>state[id(s.name,i,k)]))row.classList.add("done");
+   const checks=[["class","ক্লাস"],["practice","প্র্যাকটিস"],["revision","রিভিশন"]];
+   row.innerHTML=`<div class="topic-top"><div class="num">${String(i+1).padStart(2,"0")}</div><div class="topic-title">${t[0]}<div class="teacher">${t[1]}</div></div></div><div class="checks">${checks.map(([k,label])=>`<label class="check"><input type="checkbox" data-sub="${s.name}" data-i="${i}" data-k="${k}" ${state[id(s.name,i,k)]?"checked":""}>${label}</label>`).join("")}</div>`;
+   section.appendChild(row);
+  });root.appendChild(section);
+ });
+ if(!root.children.length)root.innerHTML='<div class="empty">কোনো টপিক পাওয়া যায়নি। অন্য নামে খুঁজে দেখো।</div>';
+ document.querySelectorAll('input[type="checkbox"][data-sub]').forEach(el=>el.addEventListener("change",e=>{const x=e.target;state[id(x.dataset.sub,+x.dataset.i,x.dataset.k)]=x.checked;save()}));
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{if(!b.dataset.filter)return;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}));
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("সব ক্লাস, প্র্যাকটিস ও রিভিশনের টিক মুছে ফেলবে?")){state={};save()}});
+render();
+</script>
+</body></html>
